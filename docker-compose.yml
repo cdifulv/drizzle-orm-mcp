@@ -1,0 +1,23 @@
+services:
+  drizzle-docs-mcp:
+    build: .
+    container_name: drizzle-docs-mcp
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+    networks:
+      - shared-mcp
+
+networks:
+  shared-mcp:
+    external: true
+
+  # Example client container — replace with your actual client image.
+  # Connects to the MCP server at http://drizzle-docs-mcp:3000/mcp
+  # client:
+  #   image: your-client-image
+  #   depends_on:
+  #     - drizzle-docs-mcp
+  #   environment:
+  #     - MCP_SERVER_URL=http://drizzle-docs-mcp:3000/mcp

@@ -1,0 +1,5 @@
+node_modules
+dist
+crawled_docs.json
+*.md
+.git
